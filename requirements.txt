@@ -1,0 +1,5 @@
+pint>=0.23
+scipy>=1.12.0
+numpy>=1.26.4
+pytest>=8.0.0
+rich>=13.0

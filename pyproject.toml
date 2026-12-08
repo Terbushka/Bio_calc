@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biochem-calc"
+version = "0.14.0"
+description = "Лабораторний CLI-помічник для рутинних біохімічних розрахунків"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "BioChem Lab Calculator Project" }]
+keywords = ["biochemistry", "laboratory", "cli", "dilution", "buffer",
+            "nucleic-acids", "tm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "pint>=0.23",
+    "scipy>=1.12.0",
+    "numpy>=1.26.4",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+test = ["pytest>=8.0.0"]
+
+[project.scripts]
+biochem-calc = "biochem_calc.main:main"
+
+[project.urls]
+Documentation = "https://github.com/biochem-calc/biochem-calc#readme"
+
+[tool.setuptools]
+packages = ["biochem_calc"]
+
+# ---------- pytest ----------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-q"
+
+# ---------- ruff ----------
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/F — pycodestyle/pyflakes; I — isort; UP — pyupgrade; B — bugbear;
+# C4 — comprehensions; SIM — спрощення.
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+# tests тести — простіше з деякими винятками
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]   # довгі рядки в параметризованих тубах ОК
+
+# ---------- mypy ----------
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+# Пакет поступово типізується: поки не блокуємо запуск на сумнівних
+# зовнішніх бібліотеках (pint, scipy) — фокус на власному коді.
+ignore_missing_imports = true
+exclude = ["tests/"]
