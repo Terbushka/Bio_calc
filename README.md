@@ -94,6 +94,24 @@ pip install -e .                 # лише runtime-залежності
 - `python -m biochem_calc <command>` — модульний виклик без встановлення;
 - імпорт як бібліотека: `from biochem_calc import dilution_c1v1, parse_quantity`.
 
+## Веб-інтерфейс
+
+Поруч із CLI є веб-застосунок на Flask (`biochem_calc_web/`). Він не містить
+власної логіки обчислень: кожен розрахунок виконується викликом
+`python -m biochem_calc <команда> ... --json`. Список команд, аргументів та
+їхніх типів будується **автоматично з argparse-парсера CLI**, тож нова команда
+у `main.py` з'являється у вебі без змін коду (до модуля «Інше», доки її не
+додано до `MODULE_LAYOUT` у `biochem_calc_web/config.py`).
+
+```bash
+pip install -r requirements.txt     # включно з Flask
+python biochem_calc_web/run.py      # відкриє http://127.0.0.1:8000/
+```
+
+Змінні середовища (необов'язкові): `PORT`, `SECRET_KEY`, `BIOCHEM_TIMEOUT`,
+`BIOCHEM_CMD` / `BIOCHEM_MODULE` (як запускати CLI), `FLASK_DEBUG=1`.
+Тести веб-частини: `pytest tests/test_web.py`.
+
 ## Використання
 
 ```bash
@@ -241,7 +259,7 @@ biochem-calc sample-load --target-ug 2 --sample-conc 5 --sb-conc 4 --total-load 
 biochem-calc bradford --standards "1:0.07 5:0.27 10:0.52 15:0.77 20:1.02" --od 0.5
 
 # BCA: концентрація за OD562 + 4PL крива (v0.13)
-biochem-calc bca --standards "20:0.05 100:0.24 500:1.0 2000:1.98" --od 1.0
+biochem-calc bca --standards "20:0.05 100:0.24 250:0.55 500:1.0 1000:1.5 2000:1.98" --od 1.0
 
 # 100 ppm NaCl → молярність (v0.13)
 biochem-calc ppm-to-molarity --ppm 100 --mw 58.44

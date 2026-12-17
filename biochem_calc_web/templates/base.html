@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BioChem Calc{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#0ea5e9' } } } }</script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    .module-card {
+      border-color: #e5e7eb;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      will-change: transform;
+    }
+    .dark .module-card { border-color: #374151; }
+    .module-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--accent) 22%, transparent),
+                  0 8px 10px -6px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .module-card .module-icon {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      transition: all .3s ease;
+    }
+    .module-card:hover .module-icon {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.1) rotate(-3deg);
+    }
+    .module-card:hover h2 { color: var(--accent); }
+    .history-card {
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .history-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / .07), 0 2px 4px -2px rgb(0 0 0 / .05);
+    }
+  </style>
+</head>
+<body class="h-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors antialiased">
+  <div class="min-h-full flex flex-col">
+
+    <nav class="sticky top-0 z-10 bg-white/80 dark:bg-gray-800/80 backdrop-blur border-b border-gray-200 dark:border-gray-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center gap-2">
+          <a href="{{ url_for('index') }}" class="flex items-center gap-2 text-xl font-bold text-primary">
+            <span class="text-2xl">🧪</span> BioChem Calc
+            <span class="ml-1 text-[10px] uppercase tracking-wider bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full" data-i18n="previewBadge">DEMO</span>
+          </a>
+          <div class="flex items-center gap-2">
+            <select id="lang-select" class="text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-2 py-1.5 focus:ring-2 focus:ring-primary/50 outline-none cursor-pointer">
+              <option value="en">🇬🇧 English</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="uk">🇺🇦 Українська</option>
+              <option value="ru">🇷🇺 Русский</option>
+            </select>
+            <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Theme">
+              <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+      <span data-i18n="footerText">Powered by biochem_calc CLI</span> ·
+      <a href="https://github.com/Terbushka/Bio_calc" target="_blank" class="text-primary hover:underline">GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    window.MODULES = {{ modules_json|safe }};
+    window.I18N_UI = {{ i18n_ui_json|safe }};
+    window.I18N_DATA = {{ i18n_data_json|safe }};
+    window.PAGE = {{ page|tojson }};
+    window.MODULE_NAME = {{ (module_name if page == 'module' else None)|tojson }};
+    window.SELECTED_COMMAND = {{ (selected_command if page == 'module' else None)|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

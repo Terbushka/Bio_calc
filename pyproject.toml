@@ -38,6 +38,7 @@ dev = [
     "mypy>=1.10",
 ]
 test = ["pytest>=8.0.0"]
+web = ["Flask>=3.0"]
 
 [project.scripts]
 biochem-calc = "biochem_calc.main:main"

@@ -2325,7 +2325,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cv = subparsers.add_parser(
         "cv",
         parents=[common],
-        help="Коефіцієнт варіації CV% з рейтингом FDA (v0.10)",
+        help="Коефіцієнт варіації CV%% з рейтингом FDA (v0.10)",
     )
     p_cv.add_argument(
         "--data",
@@ -2745,14 +2745,14 @@ def build_parser() -> argparse.ArgumentParser:
         dest="dmso_pct",
         type=float,
         default=10.0,
-        help="% v/v DMSO (default 10)",
+        help="%% v/v DMSO (default 10)",
     )
     p_fr.add_argument(
         "--fbs-pct",
         dest="fbs_pct",
         type=float,
         default=90.0,
-        help="% v/v FBS (default 90; решта — medium)",
+        help="%% v/v FBS (default 90; решта — medium)",
     )
 
     # --- moi (v0.12) ---
@@ -2801,7 +2801,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--overhang",
         type=float,
         default=10.0,
-        help="% запасу (default 10)",
+        help="%% запасу (default 10)",
     )
     p_mm.add_argument(
         "--template-vol",
@@ -2835,7 +2835,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_qc.add_argument("--ct", type=float, required=True, help="Ct зразка")
     p_qc.add_argument(
-        "--slope", type=float, required=True, help="Нахил (−3.32 для E=100%)"
+        "--slope", type=float, required=True, help="Нахил (−3.32 для E=100%%)"
     )
     p_qc.add_argument(
         "--intercept",
@@ -2883,7 +2883,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="eff_target",
         type=float,
         default=1.0,
-        help="Ефективність target (1.0=100%; ≠1 → Pfaffl)",
+        help="Ефективність target (1.0=100%%; ≠1 → Pfaffl)",
     )
     p_fc.add_argument(
         "--eff-ref",
@@ -2897,7 +2897,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gp = subparsers.add_parser(
         "gel-percent",
         parents=[common],
-        help="% акриламіду за MW-діапазоном (Laemmli) (v0.13)",
+        help="%% акриламіду за MW-діапазоном (Laemmli) (v0.13)",
     )
     p_gp.add_argument("--mw-min", dest="mw_min", type=float, required=True)
     p_gp.add_argument("--mw-max", dest="mw_max", type=float, required=True)
@@ -2992,7 +2992,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pw = subparsers.add_parser(
         "pct-to-molarity",
         parents=[common],
-        help="Перерахунок %w/v ↔ молярність (v0.13)",
+        help="Перерахунок %%w/v ↔ молярність (v0.13)",
     )
     p_pw.add_argument(
         "--direction",
@@ -3000,7 +3000,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
     )
     p_pw.add_argument(
-        "--pct", type=float, required=True, help="% або M (залежно від direction)"
+        "--pct", type=float, required=True, help="%% або M (залежно від direction)"
     )
     p_pw.add_argument("--mw", type=float, required=True, help="г/моль")
 
